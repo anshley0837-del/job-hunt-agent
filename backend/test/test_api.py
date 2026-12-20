@@ -1,3 +1,15 @@
+import os
+
+# CI has no real key, so set dummy values before importing the app
+os.environ.setdefault("LLM_PROVIDER", "groq")
+os.environ.setdefault("GROQ_API_KEY", "dummy-key-for-tests")
+
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+
 def test_health():
     r = client.get("/api/health")
     assert r.status_code == 200
