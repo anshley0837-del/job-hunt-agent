@@ -13,16 +13,23 @@ export default function UploadPanel({ onRun, loading }) {
   };
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
       <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400">
         1. Resume
       </h2>
 
       <div
         onClick={() => inputRef.current?.click()}
-        onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDrag(true);
+        }}
         onDragLeave={() => setDrag(false)}
-        onDrop={(e) => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files[0]); }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDrag(false);
+          pick(e.dataTransfer.files[0]);
+        }}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition ${
           drag ? "border-indigo-400 bg-indigo-500/10" : "border-white/15 hover:border-indigo-400/60"
         }`}
@@ -30,13 +37,13 @@ export default function UploadPanel({ onRun, loading }) {
         {file ? (
           <>
             <FileText className="mb-2 text-indigo-400" size={30} />
-            <p className="text-sm font-medium text-white">{file.name}</p>
-            <p className="text-xs text-slate-400">Click to change</p>
+            <p className="max-w-full break-all text-sm font-medium text-white">{file.name}</p>
+            <p className="text-xs text-slate-400">Tap to change</p>
           </>
         ) : (
           <>
             <UploadCloud className="mb-2 text-slate-400" size={30} />
-            <p className="text-sm text-slate-300">Drop your PDF here or click to browse</p>
+            <p className="text-sm text-slate-300">Tap to choose your PDF resume</p>
           </>
         )}
         <input
@@ -63,7 +70,10 @@ export default function UploadPanel({ onRun, loading }) {
         <span className="font-semibold text-white">{maxJobs}</span>
       </div>
       <input
-        type="range" min="5" max="20" value={maxJobs}
+        type="range"
+        min="5"
+        max="20"
+        value={maxJobs}
         onChange={(e) => setMaxJobs(+e.target.value)}
         className="w-full accent-indigo-500"
       />
