@@ -38,8 +38,9 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: https://example.com
-    docker:
-        runs-on: ubuntu-latest
+
+  docker:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build backend image
