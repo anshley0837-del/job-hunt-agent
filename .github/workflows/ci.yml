@@ -38,3 +38,11 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: https://example.com
+    docker:
+        runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t job-agent-backend ./backend
+      - name: Build frontend image
+        run: docker build --build-arg VITE_API_URL=https://example.com -t job-agent-frontend ./frontend
